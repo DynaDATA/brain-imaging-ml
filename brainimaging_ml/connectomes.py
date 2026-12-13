@@ -20,7 +20,7 @@ def connectome_to_vector(connectomes, *, include_diagonal=False):
     """
     matrices = np.asarray(connectomes)
     if matrices.ndim < 2 or matrices.shape[-1] != matrices.shape[-2]:
-        raise ValueError("connectomes must have shape (..., n_rois, n_rois)")
+        raise ValueError("connectomes must have shape (..., n_rois, n_rois) with square matrices")
     n_rois = matrices.shape[-1]
     if n_rois < 1:
         raise ValueError("connectomes must contain at least one ROI")
